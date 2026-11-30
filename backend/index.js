@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import ContectDB from "./config/db.js";
-import AuthController from "./controller/CreateUserController.js";
+import AuthRouter from "./router/AuthRouter.js";
 
 const app = express();
 app.use(express.json());
@@ -13,6 +13,6 @@ app.get("/", (req, res) => {
   res.send("Hello World..");
 });
 
-app.use("/auth/regi", AuthController);
+app.use("/auth", AuthRouter);
 
 app.listen(5000);
